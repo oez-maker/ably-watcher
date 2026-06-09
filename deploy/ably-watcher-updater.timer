@@ -1,0 +1,13 @@
+[Unit]
+Description=Run Ably Watcher auto-updater every 5 minutes
+
+[Timer]
+# 부팅 후 2분 뒤 첫 실행, 이후 직전 실행 종료 시점 기준 5분 간격
+OnBootSec=2min
+OnUnitActiveSec=5min
+# 인스턴스 꺼져있던 동안 놓친 실행은 시작 직후 1회 보충
+Persistent=true
+Unit=ably-watcher-updater.service
+
+[Install]
+WantedBy=timers.target

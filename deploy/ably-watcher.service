@@ -1,0 +1,18 @@
+[Unit]
+Description=Ably Order Watcher (order polling + telegram alerts)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=ubuntu
+WorkingDirectory=/home/ubuntu/ably-watcher
+EnvironmentFile=/home/ubuntu/ably-watcher/.env
+ExecStart=/home/ubuntu/ably-watcher/.venv/bin/python -m ably.main
+Restart=always
+RestartSec=10
+StandardOutput=append:/home/ubuntu/ably-watcher/logs/stdout.log
+StandardError=append:/home/ubuntu/ably-watcher/logs/stderr.log
+
+[Install]
+WantedBy=multi-user.target

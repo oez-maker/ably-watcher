@@ -1,0 +1,6 @@
+# 쉘 스크립트는 LF 강제 (Windows 에서 작성해도 macOS/Linux 에서 정상 실행)
+*.sh text eol=lf
+
+# systemd 유닛 파일도 LF
+*.service text eol=lf
+*.timer   text eol=lf

@@ -1,0 +1,10 @@
+[Unit]
+Description=Ably Watcher auto-updater (one-shot, triggered by timer)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=ubuntu
+WorkingDirectory=/home/ubuntu/ably-watcher
+ExecStart=/bin/bash /home/ubuntu/ably-watcher/deploy/oracle-auto-update.sh
